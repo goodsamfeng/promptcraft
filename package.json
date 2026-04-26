@@ -1,0 +1,9 @@
+{
+  "name": "promptcraft",
+  "version": "1.0.0",
+  "description": "Free AI Prompt Generator",
+  "scripts": {
+    "dev": "npx serve ."
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude vs ChatGPT: Which AI for What Task? | PromptCraft Blog</title>
+  <meta name="description" content="Practical breakdown of when to use Claude vs ChatGPT vs Gemini. Real use cases, prompt differences, and how to get the best from each model.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://promptcraft.ai/blog/claude-vs-chatgpt">
+  
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://promptcraft.ai/blog/claude-vs-chatgpt">
+  <meta property="og:title" content="Claude vs ChatGPT: Which AI for What Task? | PromptCraft">
+  <meta property="og:description" content="When to use Claude, when to use ChatGPT. Real use cases and prompt differences.">
+  <meta property="og:image" content="https://promptcraft.ai/og-image.svg">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0a0a0f;--card:#12121a;--hover:#1a1a25;--border:#2a2a3a;--text:#f0f0f5;--muted:#8a8a9a;--accent:#fb923c;--accent2:#10b981}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.8}
+    .glow-bg{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 10%,rgba(251,146,60,.08) 0,transparent 50%),radial-gradient(ellipse at 50% 90%,rgba(16,185,129,.08) 0,transparent 50%)}
+    .wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 20px}
+    header{border-bottom:1px solid var(--border);padding:18px 0}
+    nav{display:flex;justify-content:space-between;align-items:center}
+    .logo{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;font-weight:700;text-decoration:none;color:var(--text);display:flex;align-items:center;gap:10px}
+    .logo-box{width:34px;height:34px;background:linear-gradient(135deg,#6366f1,#a855f7);border-radius:9px;display:flex;align-items:center;justify-content:center}
+    .btn{padding:9px 22px;border-radius:8px;font-size:.88rem;font-weight:500;border:none;text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:all .25s}
+    .btn-ghost{background:var(--card);color:var(--text);border:1px solid var(--border)}
+    .btn-ghost:hover{border-color:var(--accent)}
+    article{padding:50px 0 80px}
+    .breadcrumb{color:var(--muted);font-size:.85rem;margin-bottom:20px}
+    .breadcrumb a{color:var(--muted);text-decoration:none}
+    h1{font-family:'Space Grotesk',sans-serif;font-size:2.3rem;font-weight:700;line-height:1.2;margin-bottom:16px;background:linear-gradient(135deg,#fb923c 0%,#10b981 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .meta{color:var(--muted);font-size:.88rem;margin-bottom:32px;padding-bottom:32px;border-bottom:1px solid var(--border)}
+    h2{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;margin:48px 0 16px;padding-top:20px}
+    h3{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:600;margin:32px 0 12px}
+    p{color:var(--text);margin-bottom:18px;font-size:1.02rem}
+    ul,ol{margin:0 0 20px 24px}
+    li{margin-bottom:8px}
+    .vs-box{display:flex;gap:20px;margin:24px 0;flex-wrap:wrap}
+    .model-card{flex:1;min-width:260px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px}
+    .model-card.claude{border-color:var(--accent)}
+    .model-card.chatgpt{border-color:var(--accent2)}
+    .model-name{font-family:'Space Grotesk',sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:10px}
+    .model-card.claude .model-name{color:var(--accent)}
+    .model-card.chatgpt .model-name{color:var(--accent2)}
+    .model-list{list-style:none;margin:0}
+    .model-list li{padding:6px 0;color:var(--muted);font-size:.9rem}
+    .model-list li::before{content:'\2713';margin-right:8px}
+    .table-wrap{overflow-x:auto;margin:20px 0}
+    table{width:100%;border-collapse:collapse;font-size:.9rem}
+    th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--border)}
+    th{background:var(--card);font-weight:600}
+    .tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.75rem;font-weight:600;margin-right:6px}
+    .tag.claude{background:rgba(251,146,60,.15);color:var(--accent)}
+    .tag.chatgpt{background:rgba(16,185,129,.15);color:var(--accent2)}
+    .tip{background:rgba(251,146,60,.08);border-left:3px solid var(--accent);padding:18px 22px;margin:24px 0;border-radius:0 8px 8px 0}
+    code{background:var(--card);padding:2px 8px;border-radius:4px;font-size:.9em;border:1px solid var(--border)}
+    footer{border-top:1px solid var(--border);padding:36px 0;text-align:center;color:var(--muted);font-size:.83rem}
+    footer a{color:var(--muted);text-decoration:none}
+    @media(max-width:700px){h1{font-size:1.8rem}.vs-box{flex-direction:column}}
+  </style>
+</head>
+<body>
+<div class="glow-bg"></div>
+<header>
+  <div class="wrap">
+    <nav>
+      <a href="/" class="logo"><div class="logo-box">⚡</div>PromptCraft</a>
+      <div style="display:flex;gap:12px">
+        <a href="/prompt-library.html" class="btn btn-ghost">Library</a>
+        <a href="/blog" class="btn btn-ghost">Blog</a>
+        <a href="/" class="btn btn-ghost" style="background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;border:none">Generator</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<article>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="/">Home</a> / <a href="/blog">Blog</a> / Claude vs ChatGPT</div>
+    <h1>Claude vs ChatGPT: Which AI for What Task?</h1>
+    <div class="meta">🤖 Comparison · 7 min read · April 25, 2025</div>
+
+    <p>The "which AI is better" question misses the point. Claude and ChatGPT have different strengths. Here's what actually matters: knowing when to use each one.</p>
+
+    <h2>Quick Summary</h2>
+    <div class="vs-box">
+      <div class="model-card claude">
+        <div class="model-name">Claude</div>
+        <p style="color:var(--muted);font-size:.9rem;margin-bottom:12px">Best for: Depth, analysis, structured output</p>
+        <ul class="model-list">
+          <li>Long-form writing (10K+ words)</li>
+          <li>Document analysis</li>
+          <li>Technical explanations</li>
+          <li>Code architecture</li>
+          <li>Research synthesis</li>
+        </ul>
+      </div>
+      <div class="model-card chatgpt">
+        <div class="model-name">ChatGPT</div>
+        <p style="color:var(--muted);font-size:.9rem;margin-bottom:12px">Best for: Speed, breadth, conversational</p>
+        <ul class="model-list">
+          <li>Quick answers</li>
+          <li>Brainstorming</li>
+          <li>Creative writing</li>
+          <li>Casual tasks</li>
+          <li>Multi-turn chat</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Head-to-Head: Real Use Cases</h2>
+
+    <div class="table-wrap">
+      <table>
+        <tr><th>Task</th><th>Winner</th><th>Why</th></tr>
+        <tr><td>Write a blog post</td><td><span class="tag claude">Claude</span></td><td>More coherent long-form, better structure</td></tr>
+        <tr><td>Quick email draft</td><td><span class="tag chatgpt">ChatGPT</span></td><td>Faster, good enough for short content</td></tr>
+        <tr><td>Analyze a PDF</td><td><span class="tag claude">Claude</span></td><td>200K context window, better document handling</td></tr>
+        <tr><td>Debug a function</td><td><span class="tag chatgpt">ChatGPT</span></td><td>Good at code, faster iteration</td></tr>
+        <tr><td>Design system architecture</td><td><span class="tag claude">Claude</span></td><td>More thoughtful, explains tradeoffs</td></tr>
+        <tr><td>Generate ideas</td><td><span class="tag chatgpt">ChatGPT</span></td><td>Creative, more varied suggestions</td></tr>
+        <tr><td>Write documentation</td><td><span class="tag claude">Claude</span></td><td>Clearer structure, comprehensive</td></tr>
+        <tr><td>Social media copy</td><td><span class="tag chatgpt">ChatGPT</span></td><td>Punchier, more casual tone</td></tr>
+        <tr><td>Research summary</td><td><span class="tag claude">Claude</span></td><td>Better at synthesizing multiple sources</td></tr>
+        <tr><td>Roleplay / creative</td><td><span class="tag chatgpt">ChatGPT</span></td><td>More playful, varied personas</td></tr>
+      </table>
+    </div>
+
+    <h2>The Prompt Difference</h2>
+    <p>Claude and ChatGPT respond differently to prompt structure. Here's how to optimize for each:</p>
+
+    <h3>Claude Prompt Style</h3>
+    <p>Claude loves structure. Use XML-style tags for complex prompts:</p>
+    <pre style="background:var(--card);padding:16px;border-radius:8px;font-size:.9rem">&lt;task&gt;
+Analyze this quarterly report and identify 3 key risks.
+&lt;/task&gt;
+
+&lt;format&gt;
+- List each risk
+- Provide evidence from the text
+- Suggest mitigation strategies
+&lt;/format&gt;
+
+&lt;context&gt;
+This is for a board presentation. Be executive-ready.
+&lt;/context&gt;</pre>
+
+    <h3>ChatGPT Prompt Style</h3>
+    <p>ChatGPT prefers conversation. Be direct and specify the role:</p>
+    <pre style="background:var(--card);padding:16px;border-radius:8px;font-size:.9rem">Act as a senior product manager. Review this feature spec and identify:
+1. Potential edge cases we might miss
+2. User experience concerns
+3. Technical risks
+
+Be specific and actionable. No fluff.</pre>
+
+    <div class="tip"><strong>Key insight:</strong> Claude follows structure; ChatGPT follows conversation. Use structured prompts for Claude, and direct questions for ChatGPT.</div>
+
+    <h2>When Each Model Fails</h2>
+
+    <h3>Claude Weaknesses</h3>
+    <ul>
+      <li><strong>Sometimes over-explains</strong> — can be verbose when you need brief</li>
+      <li><strong>Cautious with edge cases</strong> — may refuse tasks it deems risky</li>
+      <li><strong>Less creative flair</strong> — solid but sometimes safe</li>
+    </ul>
+
+    <h3>ChatGPT Weaknesses</h3>
+    <ul>
+      <li><strong>Loses context in long conversations</strong> — memory issues after ~10+ exchanges</li>
+      <li><strong>Can hallucinate confidently</strong> — sounds right but isn't always</li>
+      <li><strong>May be too casual</strong> — not ideal for formal documents</li>
+    </ul>
+
+    <h2>My Workflow: Best of Both</h2>
+    <ol>
+      <li><strong>Research/analyze with Claude</strong> — feed documents, get structured analysis</li>
+      <li><strong>Iterate with ChatGPT</strong> — quick variations, brainstorm alternatives</li>
+      <li><strong>Final polish with Claude</strong> — review and refine the output</li>
+    </ol>
+
+    <h2>The Bottom Line</h2>
+    <p>Neither model is universally better. The winners are people who know when to use each. For prompts optimized for both models (plus Midjourney, DALL-E, and Gemini), try the <a href="/" style="color:var(--accent);text-decoration:none;font-weight:600">PromptCraft Generator</a>.</p>
+
+    <p><strong>Rule of thumb:</strong> If you need depth, Claude. If you need speed, ChatGPT.</p>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">
+    <p><a href="/">PromptCraft</a> · <a href="/prompt-library.html">Library</a> · <a href="/blog">Blog</a></p>
+    <p><a href="/privacy.html">Privacy</a> · © 2025 PromptCraft · Free AI Prompt Generator</p>
+  </div>
+</footer>
+</body></html>

@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompt Library - 100+ Free AI Prompts for ChatGPT, Claude & Midjourney</title>
+  <meta name="description" content="Browse 100+ free AI prompts for ChatGPT, Claude, Midjourney, DALL-E and Gemini. Copy and use instantly. No signup required.">
+  <meta name="robots" content="noindex">  <!-- Library pages = noindex to avoid thin content -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0a0a0f;--card:#12121a;--hover:#1a1a25;--border:#2a2a3a;--text:#f0f0f5;--muted:#8a8a9a;--accent:#6366f1;--accent-glow:rgba(99,102,241,.25);--green:#22c55e}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+    .glow-bg{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 20% 80%,rgba(99,102,241,.07) 0,transparent 55%),radial-gradient(ellipse at 80% 10%,rgba(168,85,247,.05) 0,transparent 55%)}
+    .wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 20px}
+    header{border-bottom:1px solid var(--border);padding:18px 0}
+    nav{display:flex;justify-content:space-between;align-items:center}
+    .logo{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;font-weight:700;text-decoration:none;color:var(--text);display:flex;align-items:center;gap:10px}
+    .logo-box{width:34px;height:34px;background:linear-gradient(135deg,#6366f1,#a855f7);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+    .nav-r{display:flex;gap:12px;align-items:center}
+    .btn{padding:9px 22px;border-radius:8px;font-size:.88rem;font-weight:500;cursor:pointer;border:none;text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:all .25s}
+    .btn-ghost{background:var(--card);color:var(--text);border:1px solid var(--border)}
+    .btn-ghost:hover{border-color:var(--accent)}
+    .btn-primary{background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;box-shadow:0 4px 18px var(--accent-glow)}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 28px var(--accent-glow)}
+    .page-hero{text-align:center;padding:60px 0 30px}
+    .page-hero h1{font-family:'Space Grotesk',sans-serif;font-size:2.8rem;font-weight:700;margin-bottom:14px;background:linear-gradient(135deg,#fff 0%,#a5a5ff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .page-hero p{color:var(--muted);font-size:1.05rem;max-width:600px;margin:0 auto}
+    .filters{padding:20px 0 10px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+    .filter{padding:8px 18px;border-radius:20px;background:var(--card);border:1px solid var(--border);color:var(--muted);font-size:.85rem;cursor:pointer;transition:all .25s}
+    .filter.on,.filter:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+    .count{text-align:center;color:var(--muted);font-size:.88rem;padding:10px 0 20px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;padding-bottom:80px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;transition:all .3s;cursor:pointer}
+    .card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 8px 30px rgba(99,102,241,.12)}
+    .card-model{font-size:.73rem;font-weight:600;padding:4px 10px;border-radius:20px;display:inline-block;margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px}
+    .card-model.chatgpt{background:rgba(16,185,129,.15);color:#10b981}
+    .card-model.claude{background:rgba(251,146,60,.15);color:#fb923c}
+    .card-model.midjourney{background:rgba(168,85,247,.15);color:#a855f7}
+    .card-model.dalle{background:rgba(245,158,11,.15);color:#f59e0b}
+    .card-model.gemini{background:rgba(99,102,241,.15);color:#818cf8}
+    .card-cat{font-size:.78rem;color:var(--muted);margin-bottom:8px}
+    .card-title{font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:600;margin-bottom:8px;line-height:1.4}
+    .card-prompt{color:var(--muted);font-size:.84rem;line-height:1.65;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .card-footer{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+    .card-tags{display:flex;gap:6px;flex-wrap:wrap}
+    .tag-chip{padding:3px 9px;border-radius:20px;background:var(--hover);border:1px solid var(--border);color:var(--muted);font-size:.72rem}
+    footer{border-top:1px solid var(--border);padding:36px 0;text-align:center;color:var(--muted);font-size:.83rem}
+    footer a{color:var(--muted);text-decoration:none}
+    footer a:hover{color:var(--text)}
+    @media(max-width:700px){h1{font-size:2rem}.grid{grid-template-columns:1fr}}
+  </style>
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://promptcraft.ai/prompt-library">
+  <meta property="og:title" content="Prompt Library - 100+ Free AI Prompts | PromptCraft">
+  <meta property="og:description" content="Browse 100+ curated AI prompts for ChatGPT, Claude, Midjourney, DALL-E & Gemini. Copy and use instantly.">
+  <meta property="og:image" content="https://promptcraft.ai/og-image.svg">
+  <meta name="twitter:card" content="summary_large_image">
+
+
+  <!-- Google Analytics (replace G-XXXXXXXXXX with your GA4 ID) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+
+</head>
+<body>
+<div class="glow-bg"></div>
+<header>
+  <div class="wrap">
+    <nav>
+      <a href="/" class="logo"><div class="logo-box">⚡</div>PromptCraft</a>
+      <div class="nav-r">
+        <a href="/" class="btn btn-ghost">Generator</a>
+        <a href="prompt-library.html" class="btn btn-primary" style="background:var(--accent)">Library</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <h1>Prompt Library</h1>
+    <p>100+ curated prompts for ChatGPT, Claude, Midjourney, DALL-E & Gemini. Click to copy and use instantly.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="filters" id="filters">
+    <div class="filter on" data-filter="all">All (100+)</div>
+    <div class="filter" data-filter="chatgpt">ChatGPT</div>
+    <div class="filter" data-filter="claude">Claude</div>
+    <div class="filter" data-filter="midjourney">Midjourney</div>
+    <div class="filter" data-filter="dalle">DALL-E</div>
+    <div class="filter" data-filter="gemini">Gemini</div>
+    <div class="filter" data-filter="writing">Writing</div>
+    <div class="filter" data-filter="coding">Coding</div>
+    <div class="filter" data-filter="marketing">Marketing</div>
+    <div class="filter" data-filter="image">Image</div>
+    <div class="filter" data-filter="business">Business</div>
+    <div class="filter" data-filter="creative">Creative</div>
+  </div>
+  <div class="count" id="count">Showing 100+ prompts</div>
+  <div class="grid" id="promptGrid"></div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><a href="/">PromptCraft</a> &nbsp;·&nbsp; <a href="prompt-library.html">Library</a> &nbsp;·&nbsp; <a href="/">Privacy</a></p>
+    <p>© 2025 PromptCraft · Free AI Prompt Generator</p>
+  </div>
+</footer>
+
+<div id="toast" style="position:fixed;bottom:28px;right:28px;background:#22c55e;color:#fff;padding:13px 22px;border-radius:10px;font-weight:500;font-size:.9rem;transform:translateY(80px);opacity:0;transition:all .3s;z-index:999;pointer-events:none">Copied!</div>
+
+<script>
+// ── 100+ Curated Prompts ───────────────────────────────
+const PROMPTS = [
+  // ChatGPT - Writing
+  {model:"chatgpt",cat:"writing",title:"Blog Post Outline",prompt:"Act as a professional content strategist. Create a detailed blog post outline for [TOPIC]. Include: hook title, 5-7 H2 sections with sub-points, SEO meta description (150 chars), and recommended word count for each section. Tone: engaging, data-driven.",tags:["SEO","Content"]},
+  {model:"chatgpt",cat:"writing",title:"Email Newsletter",prompt:"Write a compelling email newsletter for [AUDIENCE] about [TOPIC]. Structure: personal opener, 3 key insights (each with a short story or data point), a soft CTA, and a sign-off. Tone: conversational, valuable, not salesy.",tags:["Email","Newsletter"]},
+  {model:"chatgpt",cat:"writing",title:"LinkedIn Article",prompt:"Write a viral LinkedIn post on [TOPIC]. Start with a contrarian hook in the first line. Use 3 short paragraphs with whitespace. End with a thought-provoking question. Tone: professional but personal.",tags:["LinkedIn","Social"]},
+  {model:"chatgpt",cat:"writing",title:"Press Release",prompt:"Draft a press release announcing [NEWS]. Include: attention-grabbing headline, subheadline, dateline, 5 Ws in the lead paragraph, 2 quotes (CEO + industry expert), boilerplate. Tone: professional, newsworthy.",tags:["PR","Media"]},
+  {model:"chatgpt",cat:"writing",title:"Video Script",prompt:"Write a 60-second YouTube/TikTok script for [TOPIC]. Format: 3-second hook, 15-second problem statement, 30-second solution/demo, 7-second CTA + subscribe. Tone: energetic, conversational.",tags:["Video","YouTube"]},
+  {model:"chatgpt",cat:"writing",title:"Product Description",prompt:"Write a product description for [PRODUCT] targeting [AUDIENCE]. Cover: key benefit (headline), 3 features with emotional payoff, social proof placeholder, and CTA. Highlight what makes it different from competitors.",tags:["E-commerce","Copywriting"]},
+  {model:"chatgpt",cat:"writing",title:"Case Study",prompt:"Create a case study structure for [CLIENT/RESULTS]. Include: challenge, solution, implementation steps, measurable results (3 key metrics), client testimonial format, and CTA. Tone: data-driven, credible.",tags:["Marketing","B2B"]},
+  {model:"chatgpt",cat:"writing",title:"Landing Page Copy",prompt:"Write landing page copy for [PRODUCT/SERVICE]. Sections: headline, subheadline, 3 benefit blocks (icon + title + 2-sentence desc), social proof bar, FAQ (3 questions), and CTA button text. Tone: benefit-focused, confident.",tags:["Landing Page","Conversion"]},
+  // ChatGPT - Coding
+  {model:"chatgpt",cat:"coding",title:"Code Review Guide",prompt:"Act as a senior software engineer. Perform a thorough code review of the following code. Check for: bugs, security vulnerabilities, performance issues, readability, test coverage, and adherence to best practices. Provide specific suggestions with examples.",tags:["Code Review","Quality"]},
+  {model:"chatgpt",cat:"coding",title:"API Design Helper",prompt:"Design a REST API for [USE CASE]. Provide: endpoint structure with HTTP methods, request/response schemas (JSON), authentication method, error codes, rate limiting strategy, and example calls with curl commands.",tags:["API","Backend"]},
+  {model:"chatgpt",cat:"coding",title:"Debug Assistant",prompt:"I have an error in my [LANGUAGE] code: [ERROR MESSAGE]. The code is supposed to [INTENDED BEHAVIOR]. I've already tried [ATTEMPTS]. Please help me identify the root cause and provide a fix with explanation.",tags:["Debug","Fix"]},
+  {model:"chatgpt",cat:"coding",title:"SQL Query Builder",prompt:"Write an optimized SQL query for [DESCRIPTION]. Include: main SELECT with JOINs, WHERE conditions, GROUP BY, HAVING, ORDER BY, and LIMIT. Explain the query plan and any indexes that would improve performance.",tags:["Database","SQL"]},
+  {model:"chatgpt",cat:"coding",title:"Regex Generator",prompt:"Create a regex pattern for [USE CASE]. Test it against these examples: [POSITIVE CASES]. It should NOT match: [NEGATIVE CASES]. Explain each part of the pattern and provide code examples in Python, JavaScript, and Go.",tags:["Regex","Text Processing"]},
+  {model:"chatgpt",cat:"coding",title:"Architecture Review",prompt:"Review the following system architecture for [SYSTEM]. Assess: scalability, reliability, security, maintainability, and cost efficiency. Identify 3 critical improvements with estimated impact and implementation complexity.",tags:["Architecture","System Design"]},
+  {model:"chatgpt",cat:"coding",title:"Unit Test Generator",prompt:"Write comprehensive unit tests for the following [LANGUAGE] function/method. Cover: happy path, edge cases, boundary conditions, error conditions, and mocked dependencies. Use [TEST FRAMEWORK]. Include test names that describe each scenario.",tags:["Testing","Quality"]},
+  {model:"chatgpt",cat:"coding",title:"Docker Config Generator",prompt:"Create a production-ready Dockerfile for [APPLICATION]. Include: multi-stage build, minimal base image, non-root user, health check, proper layering, .dockerignore, and docker-compose.yml. Explain each decision.",tags:["DevOps","Docker"]},
+  // ChatGPT - Marketing
+  {model:"chatgpt",cat:"marketing",title:"Marketing Strategy",prompt:"Develop a comprehensive marketing strategy for [PRODUCT/BRAND]. Include: target audience persona (3 dimensions), competitive positioning, channel strategy with budget allocation, 90-day execution roadmap, and 3 KPIs per channel.",tags:["Strategy","Planning"]},
+  {model:"chatgpt",cat:"marketing",title:"Social Media Calendar",prompt:"Create a 30-day social media content calendar for [BRAND]. Cover: platform mix, content types (% by type), posting frequency, theme per week, campaign moments, and engagement strategy. Include 2 sample posts per platform.",tags:["Social","Content"]},
+  {model:"chatgpt",cat:"marketing",title:"Competitor Analysis",prompt:"Conduct a competitive analysis for [PRODUCT/CATEGORY]. For each of [COMPETITORS]: assess their positioning, pricing, strengths, weaknesses, content strategy, and customer sentiment. Summarize with 3 strategic implications.",tags:["Research","Competitive"]},
+  {model:"chatgpt",cat:"marketing",title:"Ad Copy Generator",prompt:"Write 5 variations of Google Ads/Facebook Ads copy for [PRODUCT]. Each variation should: have a different hook (question, stat, emotion, urgency, benefit), stay under 90 characters (headline) and 200 characters (description), include a CTA.",tags:["Ads","PPC"]},
+  {model:"chatgpt",cat:"marketing",title:"SEO Content Plan",prompt:"Create an SEO content strategy for [NICHE/TOPIC]. Identify: 10 target keywords with search intent and difficulty, content gaps vs competitors, 3 pillar pages with supporting cluster topics, and a 6-month publishing cadence.",tags:["SEO","Content Strategy"]},
+  // Claude
+  {model:"claude",cat:"writing",title:"Long-form Article",prompt:"<task>Write a comprehensive, long-form article on [TOPIC].</task>
+
+<requirements>
+- Word count: 2500-3500 words
+- Tone: authoritative but accessible
+- Structure: hook, 6-8 H2 sections, conclusion with key takeaways
+- Include 2-3 relevant statistics or studies with citations
+- End with actionable advice the reader can implement today
+</requirements>
+
+<format>
+Use markdown with clear hierarchy. Include a table of contents at the top.
+</format>",tags:["Long-form","Article"]},
+  {model:"claude",cat:"coding",title:"Full-stack Code Helper",prompt:"<task>
+Help me build [FEATURE/DESCRIPTION].
+</task>
+
+<constraints>
+- Stack: [STACK]
+- Follow [ARCHITECTURE PATTERN]
+- Include error handling and logging
+- Write comprehensive README
+- Include setup instructions for a developer starting fresh
+</constraints>
+
+Explain the approach, provide the full implementation, and highlight the most important parts of the code.",tags:["Full-stack","Code"]},
+  {model:"claude",cat:"business",title:"Business Plan Section",prompt:"<task>
+Draft the [STRATEGY/MARKETING/OPERATIONS] section of a business plan for [BUSINESS TYPE].
+</task>
+
+<deliverable>
+- Executive summary paragraph
+- 5 key points with supporting details
+- Risk assessment table
+- Resource requirements
+- Success metrics
+</deliverable>
+
+Be specific, data-informed, and investor-ready.",tags:["Business Plan","Investor"]},
+  {model:"claude",cat:"analysis",title:"Data Analysis Report",prompt:"<task>
+Analyze the following data and provide insights: [DATA/DESCRIPTION].
+</task>
+
+<output_format>
+1. Executive Summary (3 bullet points)
+2. Key Findings (with supporting evidence)
+3. Patterns and trends
+4. Anomalies and their potential causes
+5. 3 Actionable Recommendations (prioritized by impact)
+6. Confidence level and limitations
+</output_format>",tags:["Data","Analysis"]},
+  // Midjourney
+  {model:"midjourney",cat:"image",title:"Portrait Photography",prompt:"A stunning portrait of [SUBJECT], professional photography, soft natural lighting from window, 85mm lens, shallow depth of field, capture authentic emotion, candid moment, high resolution, editorial quality, shot on Canon EOS R5, 8K detail --ar 4:5 --style raw --v 6.1",tags:["Portrait","Photography"]},
+  {model:"midjourney",cat:"image",title:"Product Photography",prompt:"[PRODUCT] on a clean marble surface, soft studio lighting, overhead 45-degree angle, reflections on glass surface, minimal and elegant composition, white background option, commercial product photography style, ultra sharp, 8K --ar 1:1 --style raw --v 6.1",tags:["Product","Commercial"]},
+  {model:"midjourney",cat:"image",title:"Fantasy Landscape",prompt:"Breathtaking fantasy landscape of [SCENE], cinematic lighting, golden hour, volumetric fog, epic scale, intricate details in vegetation and architecture, moody atmosphere, award-winning nature photography, ultra-detailed, 8K, masterpiece --ar 16:9 --style raw --v 6.1",tags:["Fantasy","Landscape"]},
+  {model:"midjourney",cat:"image",title:"App Interface Design",prompt:"Modern mobile app UI design for [APP TYPE], dark theme, glassmorphism elements, neon accent colors (#6366f1 and #a855f7), clean typography, iOS and Android mockups side by side, floating cards with subtle shadows, ultra-detailed, 8K --ar 16:9 --style raw --v 6.1",tags:["UI/UX","Digital"]},
+  {model:"midjourney",cat:"image",title:"Book Cover",prompt:"Professional book cover design for [GENRE/TOPIC], dramatic composition, bold typography integrated into design, cinematic color grading, moody lighting, emotional depth, award-winning cover art, printed on premium paper quality, ultra-detailed --ar 2:3 --style raw --v 6.1",tags:["Book","Design"]},
+  {model:"midjourney",cat:"image",title:"Character Design",prompt:"Character concept art of [CHARACTER DESCRIPTION], full body, dynamic pose, detailed costume design with color palette, expression sheet with 4 variations, turn-around reference, concept art style, ArtStation quality, ultra-detailed --ar 2:3 --style raw --v 6.1",tags:["Character","Concept Art"]},
+  {model:"midjourney",cat:"image",title:"Architecture Visualization",prompt:"Architectural visualization of [BUILDING/DESIGN], modern minimalist style, sustainable materials, lush green landscaping, golden hour lighting, exterior dusk shot, hyper-realistic rendering, Archdaily quality, ultra-detailed, 8K --ar 16:9 --style raw --v 6.1",tags:["Architecture","3D"]},
+  {model:"midjourney",cat:"image",title:"Food Photography",prompt:"Gourmet food photography of [DISH], top-down overhead shot, wooden rustic table background, natural lighting, fresh ingredients in frame, steam rising, fork and knife placement, editorial food magazine style, appetizing colors, ultra-sharp, 8K --ar 1:1 --style raw --v 6.1",tags:["Food","Photography"]},
+  // DALL-E
+  {model:"dalle",cat:"image",title:"Infographic",prompt:"A clean, modern infographic explaining [TOPIC]. Color scheme: blue (#3B82F6) and white. Clear hierarchy with large numbers and short labels. Data visualization: bar chart and pie chart. Modern sans-serif typography. Flat design style.",tags:["Infographic","Data"]},
+  {model:"dalle",cat:"image",title:"Brand Mascot",prompt:"Design a friendly and memorable mascot character for [BRAND NAME]. Style: modern vector illustration with personality. Colors: [BRAND COLORS]. The mascot should convey [BRAND PERSONALITY]. Include variations: full body, icon, badge, and color/black versions.",tags:["Branding","Vector"]},
+  {model:"dalle",cat:"creative",title:"Surrealist Art",prompt:"A surrealist digital art piece depicting [CONCEPT], combining [ELEMENT 1] with [ELEMENT 2] in an impossible, dreamlike composition. Bold colors, dramatic perspective, inspired by Dalí and Magritte. Ultra-detailed, museum quality.",tags:["Surreal","Art"]},
+  {model:"dalle",cat:"marketing",title:"Social Media Graphic",prompt:"A vibrant social media post graphic for [OCCASION/CAMPAIGN]. Bold typography with the text '[TAGLINE]'. Dynamic composition, eye-catching colors, modern flat design style. Includes phone mockup showing how it looks on mobile. 1080x1080px aspect ratio.",tags:["Social Media","Graphics"]},
+  // Gemini
+  {model:"gemini",cat:"education",title:"Learn Any Topic",prompt:"Teach me about [TOPIC/CONCEPT]. Structure your explanation as follows:
+1. The big picture (1 paragraph)
+2. Core principles (numbered list with explanations)
+3. Real-world analogy that makes it click
+4. Common misconceptions to avoid
+5. 3 practice questions with answers
+6. Next steps for deepening understanding
+
+Tone: clear, encouraging, expert-level but accessible.",tags:["Learning","Education"]},
+  {model:"gemini",cat:"business",title:"Meeting Summary",prompt:"Summarize the following meeting notes/transcript concisely:
+
+[MEETING CONTENT]
+
+Provide:
+1. Date, attendees, and topic
+2. Key decisions made
+3. Action items (owner + deadline)
+4. Open questions / parking lot
+5. Next meeting date
+
+Format: executive summary style, max 300 words.",tags:["Meetings","Productivity"]},
+  // Extra prompts to reach 100+
+  {model:"chatgpt",cat:"creative",title:"Story Outline Generator",prompt:"Create a compelling story outline for a [GENRE] story about [PREMISE]. Include: protagonist arc, antagonist motivation, 3-act structure with key turning points, subplot, and ending type (satisfying, bittersweet, or twist).",tags:["Storytelling","Fiction"]},
+  {model:"chatgpt",cat:"business",title:"Cold Email Template",prompt:"Write 3 variations of a cold outreach email to [PERSON/ROLE] about [VALUE PROPOSITION]. Each variation should use a different hook: personalization, question, and stat. Keep under 150 words. Include subject line options.",tags:["Cold Email","Outreach"]},
+  {model:"claude",cat:"creative",title:"Interview Questions",prompt:"Create 15 thoughtful interview questions for hiring a [ROLE]. Include: 3 behavioral questions (STAR format), 5 situational questions, 3 culture fit questions, and 4 role-specific technical questions. For each, provide ideal answer characteristics.",tags:["HR","Hiring"]},
+  {model:"midjourney",cat:"image",title:"Cinematic Scene",prompt:"Cinematic movie still of [SCENE DESCRIPTION], dramatic lighting, anamorphic lens flare, film grain, shot on ARRI Alexa, color graded for [MOOD], shallow depth of field, 2.39:1 aspect ratio, photorealistic, 8K --ar 21:9 --style raw --v 6.1",tags:["Cinematic","Film"]},
+  {model:"gemini",cat:"analysis",title:"Market Research Summary",prompt:"Research and summarize the market landscape for [INDUSTRY/PRODUCT CATEGORY]. Cover: market size and growth rate, top 5 players with market share, key trends, customer pain points, pricing models, and entry opportunities for a new entrant.",tags:["Market Research","Strategy"]},
+  // ChatGPT - Writing (extended)
+  {model:"chatgpt",cat:"writing",title:"Twitter Thread",prompt:"Write a Twitter thread (5-7 tweets) on [TOPIC]. Each tweet should: have a strong hook, be self-contained, and end with a natural CTA or teaser for the next tweet. Total thread should tell a complete story. Tone: punchy, insightful, conversational.",tags:["Twitter","Social"]},
+  {model:"chatgpt",cat:"writing",title:"FAQ Page",prompt:"Create a comprehensive FAQ page for [PRODUCT/SERVICE]. Generate 10-15 common questions from the perspective of [TARGET AUDIENCE]. Answer each question concisely (2-3 sentences) with specific, helpful answers. Include an 'anything else?' closing.",tags:["Content","Support"]},
+  {model:"chatgpt",cat:"writing",title:"Tutorial Outline",prompt:"Create a detailed step-by-step tutorial outline for [SKILL/TASK]. Structure: prerequisites, learning objectives, 8-12 steps with sub-steps, common pitfalls to avoid, practice exercises, and resources for further learning. Include estimated time for each section.",tags:["Tutorial","Education"]},
+  {model:"chatgpt",cat:"writing",title:"Podcast Episode Outline",prompt:"Design a podcast episode outline for [TOPIC]. Include: episode title, 30-second intro hook, 3-5 main talking points (each with 2-3 sub-points and example stories), transition phrases, guest talking points if applicable, and a memorable closing thought.",tags:["Podcast","Audio"]},
+  {model:"chatgpt",cat:"writing",title:"SOP Document",prompt:"Write a Standard Operating Procedure (SOP) for [TASK/PROCESS]. Include: purpose statement, scope, definitions, required tools/materials, step-by-step instructions with numbered steps, quality checkpoints, troubleshooting section, and revision history table.",tags:["Documentation","Process"]},
+  // ChatGPT - Business
+  {model:"chatgpt",cat:"business",title:"Cold Email Sequence",prompt:"Write a 3-email cold outreach sequence for [PRODUCT/SERVICE] targeting [ROLE/INDUSTRY]. Email 1: pattern interrupt hook, brief value prop. Email 2: social proof or education. Email 3: final close with urgency. Each email: subject line, preview text, body (under 150 words), and signature.",tags:["Cold Email","Outreach"]},
+  {model:"chatgpt",cat:"business",title:"Meeting Agenda",prompt:"Create an effective meeting agenda for [MEETING TYPE]. Structure: meeting title, objectives (3-5 bullets), pre-read materials, agenda items with time allocations, decision points, action items section, and 'parking lot' for off-topic issues.",tags:["Meetings","Productivity"]},
+  {model:"chatgpt",cat:"business",title:"Job Description",prompt:"Write a compelling job description for [ROLE] at [COMPANY TYPE]. Include: catchy job title, role summary, key responsibilities (6-8 bullets), required qualifications, nice-to-haves, what makes this role unique (culture/perks), and clear CTA.",tags:["HR","Hiring"]},
+  {model:"chatgpt",cat:"business",title:"Project Proposal",prompt:"Draft a project proposal for [PROJECT DESCRIPTION]. Include: executive summary, problem statement, proposed solution, scope and out-of-scope, timeline (with milestones), budget breakdown, team requirements, risk assessment, and success metrics.",tags:["Project Management","Proposal"]},
+  {model:"chatgpt",cat:"business",title:"One-Pager Pitch",prompt:"Write a one-page executive one-pager for [PRODUCT/STARTUP]. Sections: problem (1 paragraph), solution (1 paragraph), how it works (3 bullets), market size, business model, team (or 'looking for'), and contact CTA. Tone: confident, data-backed, compelling.",tags:["Pitch","Startup"]},
+  // Claude - Writing (extended)
+  {model:"claude",cat:"writing",title:"Research Essay",prompt:"<task>
+Write a rigorous, long-form essay on [TOPIC/CONTROVERSY].
+</task>
+
+<requirements>
+- Thesis: Take a clear, defensible position. Do not hedge.
+- Structure: Introduction with hook, 4-6 body sections with counterarguments addressed, conclusion with broader implications
+- Evidence: Cite specific examples, data, or case studies
+- Length: 3000-5000 words equivalent
+</requirements>
+
+<format>
+Use formal academic tone. Numbered sections preferred.
+</format>",tags:["Essay","Academic"]},
+  {model:"claude",cat:"analysis",title:"Research Paper Summary",prompt:"<task>
+Synthesize and summarize the following research paper/article: [PASTE TEXT OR DESCRIPTION].
+</task>
+
+<output_format>
+1. One-sentence summary
+2. Key findings (bullet points)
+3. Methodology highlights
+4. Main conclusions
+5. Strengths and limitations
+6. Practical implications
+7. Questions for further research
+</output_format>
+
+Be rigorous and precise. Do not oversimplify.",tags:["Research","Academic"]},
+  {model:"claude",cat:"analysis",title:"SWOT Analysis",prompt:"<task>
+Conduct a comprehensive SWOT analysis for [ORGANIZATION/PRODUCT].
+</task>
+
+<framework>
+For each quadrant:
+- Strengths: Internal advantages, unique capabilities, resources
+- Weaknesses: Internal gaps, resource constraints
+- Opportunities: External trends, market gaps, partnerships
+- Threats: External challenges, competitors, regulations
+
+Provide 4-6 items per quadrant with brief explanations.
+</framework>
+
+<output>
+Then provide: (1) Strengths to leverage, (2) Weaknesses to fix, (3) Opportunities to pursue, (4) Threats to mitigate.
+</output>",tags:["Strategy","Business"]},
+  {model:"claude",cat:"business",title:"Market Entry Strategy",prompt:"<task>
+Develop a market entry strategy for [COMPANY] entering [MARKET/REGION].
+</task>
+
+<deliverable>
+1. Market overview and size
+2. Competitive landscape
+3. Entry mode options (direct, partnership, acquisition, etc.)
+4. Recommended entry mode with rationale
+5. 12-month roadmap
+6. Resource requirements
+7. Risk analysis
+8. Success metrics
+</deliverable>
+
+Use first principles thinking. Challenge assumptions.",tags:["Market Entry","Strategy"]},
+  {model:"claude",cat:"business",title:"Crisis Communication Plan",prompt:"<task>
+Draft a crisis communication plan for [ORGANIZATION/BRAND].
+</task>
+
+<scenario>
+Assume a [TYPE OF CRISIS: e.g., data breach, product recall, executive scandal].
+</scenario>
+
+<deliverable>
+1. Crisis response team structure
+2. Initial response protocol (first 24 hours)
+3. Stakeholder messaging matrix (customers, employees, media, regulators)
+4. Holding statements for first 48 hours
+5. Recovery communication strategy
+6. Post-crisis review process
+</deliverable>",tags:["Crisis","PR"]},
+  {model:"claude",cat:"education",title:"Curriculum Design",prompt:"<task>
+Design a complete curriculum for [SUBJECT/TOPIC] targeting [AUDIENCE LEVEL].
+</task>
+
+<parameters>
+- Total duration: [X weeks/sessions]
+- Format: [in-person/online/hybrid]
+- Prerequisites: [if any]
+</parameters>
+
+<deliverable>
+1. Learning objectives (per session)
+2. Session-by-session breakdown with activities
+3. Assessment methods
+4. Materials list
+5. Differentiation strategies for mixed-ability groups
+</deliverable>",tags:["Education","Curriculum"]},
+  {model:"claude",cat:"analysis",title:"Competitive Intelligence Report",prompt:"<task>
+Produce a competitive intelligence report on [INDUSTRY/COMPETITOR].
+</task>
+
+<scope>
+Cover: product features, pricing, positioning, go-to-market, strengths, weaknesses, recent moves, and strategic intent.
+</scope>
+
+<output>
+Format: executive summary, detailed analysis sections, strategic implications, recommended counter-moves.
+Cite reasoning for all assessments.
+</output>",tags:["Intelligence","Competitive"]},
+  {model:"claude",cat:"coding",title:"Technical Architecture Doc",prompt:"<task>
+Write a technical architecture document for [SYSTEM/APPLICATION].
+</task>
+
+<audience>
+Senior engineers and technical stakeholders.
+</audience>
+
+<deliverable>
+1. System overview and goals
+2. High-level architecture diagram description
+3. Component descriptions with responsibilities
+4. Data flow and API design
+5. Security considerations
+6. Scalability approach
+7. Technology choices with rationale
+8. Non-functional requirements coverage
+</deliverable>
+
+Be precise and comprehensive.",tags:["Architecture","Technical"]},
+  {model:"claude",cat:"business",title:"Financial Analysis Summary",prompt:"<task>
+Analyze the following financial data and provide a comprehensive review: [DESCRIBE DATA/STATEMENTS].
+</task>
+
+<output_format>
+1. Key financial health indicators (with benchmarks)
+2. Revenue analysis (trends, drivers)
+3. Cost structure assessment
+4. Profitability analysis
+5. Cash flow health
+6. Key risks and red flags
+7. Recommendations (prioritized)
+</output_format>
+
+Be specific. Use ratios and comparisons.",tags:["Finance","Analysis"]},
+  {model:"claude",cat:"analysis",title:"Legal Document Review",prompt:"<task>
+Review the following contract/legal document and identify key clauses: [DESCRIBE DOCUMENT].
+</task>
+
+<scope>
+Focus on: obligations, liabilities, termination clauses, payment terms, IP ownership, confidentiality, indemnification, and unusual or concerning provisions.
+</scope>
+
+<output>
+For each concern: clause reference, risk level (high/medium/low), potential impact, and recommended negotiation points.
+Add a summary recommendation at the end.
+</output>
+
+Note: This is for informational purposes and not legal advice.",tags:["Legal","Contracts"]},
+  // Midjourney - Image (extended)
+  {model:"midjourney",cat:"image",title:"Fashion Editorial",prompt:"High fashion editorial photography of [SUBJECT], editorial magazine cover style, Chanel or Vogue quality, luxury fashion, sophisticated styling, professional studio lighting, 85mm lens, editorial composition --ar 2:3 --style raw --v 6.1",tags:["Fashion","Editorial"]},
+  {model:"midjourney",cat:"image",title:"Street Photography",prompt:"Authentic street photography of [SCENE/SUBJECT], candid moment, documentary style, natural available light, shallow depth of field, unposed, urban environment, film grain, shot on Leica M10, street photography aesthetic, 35mm --ar 3:2 --style raw --v 6.1",tags:["Street","Documentary"]},
+  {model:"midjourney",cat:"image",title:"Interior Design",prompt:"Luxurious interior design render of [ROOM/DESCRIPTION], modern minimalist luxury, floor-to-ceiling windows, natural materials (marble, oak, brass), warm ambient lighting, indoor plants, lifestyle objects, Architectural Digest quality, 8K --ar 16:9 --style raw --v 6.1",tags:["Interior","Design"]},
+  {model:"midjourney",cat:"image",title:"Nature Wildlife",prompt:"Majestic [ANIMAL SPECIES] in its natural habitat, wildlife photography, golden hour lighting, behavioral shot capturing [ACTION/MOMENT], pristine natural environment, National Geographic quality, ultra-detailed, 8K, shot on Canon EOS R5 with 400mm lens --ar 3:2 --style raw --v 6.1",tags:["Nature","Wildlife"]},
+  {model:"midjourney",cat:"image",title:"Cityscape Aerial",prompt:"Breathtaking aerial drone photography of [CITY/SCENE], golden hour, volumetric light rays, city lights just starting to twinkle, clean composition, urban geography, wide angle, ultra-detailed, 8K --ar 16:9 --style raw --v 6.1",tags:["Cityscape","Aerial"]},
+  {model:"midjourney",cat:"image",title:"Tech Product Shot",prompt:"Sleek [TECH PRODUCT] product photography, floating in space, dramatic product lighting, dark background with gradient, reflection on glass surface, commercial quality, Apple keynote aesthetic, ultra-sharp, 8K --ar 1:1 --style raw --v 6.1",tags:["Tech","Product"]},
+  {model:"midjourney",cat:"image",title:"Sci-Fi Scene",prompt:"Epic science fiction scene depicting [SCENE DESCRIPTION], concept art quality, detailed spacecraft/environment, volumetric nebula lighting, cinematic composition, moody atmosphere, movie still quality, ultra-detailed, 8K --ar 21:9 --style raw --v 6.1",tags:["Sci-Fi","Concept Art"]},
+  {model:"midjourney",cat:"image",title:"Pet Photography",prompt:"Heartwarming pet portrait of [PET TYPE/BREED], professional pet photography, natural lighting, genuine emotional expression, studio or outdoor setting, shallow depth of field, ultra-detailed fur texture, commercial pet photography quality --ar 4:5 --style raw --v 6.1",tags:["Pet","Portrait"]},
+  {model:"midjourney",cat:"image",title:"Cyberpunk Scene",prompt:"Cyberpunk street scene in [CITY TYPE], neon signs in Japanese/English, rain-slicked streets, futuristic vehicles, diverse crowds, dramatic volumetric lighting, Blade Runner meets Akira, hyper-detailed, 8K --ar 16:9 --style raw --v 6.1",tags:["Cyberpunk","Neon"]},
+  {model:"midjourney",cat:"image",title:"Vintage Retro",prompt:"Authentic vintage [DECADE: e.g. 1950s] photograph aesthetic, [SCENE/SUBJECT], Kodachrome film colors, slight vignette, period-accurate details, nostalgic mood, street photography style of the era, ultra-detailed, 8K --ar 3:2 --style raw --v 6.1",tags:["Vintage","Retro"]},
+  // DALL-E - Image (extended)
+  {model:"dalle",cat:"creative",title:"Logo Design",prompt:"Design a modern minimalist logo for [BRAND NAME] in the [INDUSTRY] industry. Style: clean, timeless, versatile. Include: main logo, icon-only version, monochromatic version, and brand mark. White background, centered composition.",tags:["Logo","Branding"]},
+  {model:"dalle",cat:"creative",title:"Icon Set",prompt:"Create a cohesive icon set of [NUMBER: e.g. 12] icons for [PURPOSE/CATEGORY: e.g. fitness tracking app]. Style: line icons, consistent 3px stroke weight, rounded corners, [BRAND COLORS], minimalist and clear at small sizes. Set on white background.",tags:["Icons","UI"]},
+  {model:"dalle",cat:"creative",title:"Book Illustration",prompt:"An evocative book illustration for [BOOK TITLE/TOPIC], [STYLE: e.g. watercolor illustration, pen and ink, digital art], suitable for [AGE GROUP/READERSHIP], emotionally resonant, detailed background, published book quality.",tags:["Illustration","Book"]},
+  {model:"dalle",cat:"creative",title:"Comic Panel",prompt:"A dramatic comic book panel depicting [SCENE DESCRIPTION], [ARTIST STYLE: e.g. Jim Steranko, Moebius, Frank Miller], dynamic composition, high contrast, cinematic lighting, panel border with ink edge, published comic quality.",tags:["Comic","Sequential Art"]},
+  {model:"dalle",cat:"creative",title:"Magazine Cover",prompt:"Design a magazine cover for [MAGAZINE NAME/TYPE] featuring [SUBJECT/TOPIC], [STYLE: bold graphic design, editorial, artistic], bold typography, striking visual, professional magazine layout, cover quality print design.",tags:["Magazine","Editorial"]},
+  {model:"dalle",cat:"creative",title:"Album Cover",prompt:"An album cover design for [MUSIC GENRE/ARTIST NAME], [MOOD: e.g. introspective, energetic, atmospheric], [STYLE: photographic/artistic], professional music industry quality, suitable for streaming platforms and vinyl, minimalist or maximalist as appropriate.",tags:["Music","Album"]},
+  {model:"dalle",cat:"creative",title:"NFT Artwork",prompt:"A unique digital artwork for NFT collection: [CONCEPT/DESCRIPTION], [STYLE: e.g. pixel art, 3D render, abstract geometric, generative art aesthetic], vibrant colors, collectible quality, [ASPECT RATIO], high resolution, on-trend NFT art style.",tags:["NFT","Digital Art"]},
+  {model:"dalle",cat:"creative",title:"Website Hero Image",prompt:"A stunning hero image for [WEBSITE TYPE/TOPIC], modern web design style, full bleed, atmospheric and engaging, suitable for [INDUSTRY] website hero section, professional web design quality, 1920x1080.",tags:["Web Design","Hero"]},
+  {model:"dalle",cat:"creative",title:"T-Shirt Design",prompt:"A bold graphic t-shirt design featuring [CONCEPT/DESIGN], [STYLE: screen print, minimalist, retro, streetwear], limited color palette (2-3 colors), suitable for apparel printing, scalable design, [SIZE: small placement or full front].",tags:["Apparel","Streetwear"]},
+  {model:"dalle",cat:"creative",title:"Business Card Design",prompt:"Modern business card design for [NAME/ROLE] at [COMPANY], [STYLE: minimalist luxury, creative, corporate], [COLOR SCHEME], includes: name, title, contact info, [logo space], print-ready layout, 3.5x2 inch format.",tags:["Business Card","Print"]},
+  // Gemini - Extended coverage
+  {model:"gemini",cat:"education",title:"Detailed Study Guide",prompt:"Create a comprehensive study guide for [SUBJECT/EXAM]. Include: key topics list with importance rating, concept summaries for each topic, memory techniques (mnemonics, acronyms), practice questions with answers, common mistakes, and a 7-day review schedule before the exam.",tags:["Study Guide","Exam Prep"]},
+  {model:"gemini",cat:"education",title:"Personalized Workout Plan",prompt:"Design a [WEEKLY FREQUENCY]-day workout plan for [FITNESS GOAL: weight loss, muscle gain, endurance]. Consider: current fitness level ([BEGINNER/INTERMEDIATE/ADVANCED]), available equipment ([EQUIPMENT]), and time per session ([DURATION]). Include warm-up, main workout, and cool-down for each day.",tags:["Fitness","Health"]},
+  {model:"gemini",cat:"education",title:"Travel Itinerary",prompt:"Plan a [NUMBER]-day itinerary for [DESTINATION] for [TRAVELER TYPE: solo, couple, family, adventure seekers]. Include: daily schedule with morning/afternoon/evening activities, restaurant recommendations by cuisine type and budget, local tips, and transportation advice. Budget level: [BUDGET].",tags:["Travel","Itinerary"]},
+  {model:"gemini",cat:"business",title:"Investment Analysis",prompt:"Provide a thorough investment analysis for [ASSET TYPE/STOCK/PROPERTY]. Cover: current valuation, growth potential, risk factors, comparable investments, market trends, and analyst consensus. End with a clear buy/hold/avoid recommendation with reasoning.",tags:["Investment","Finance"]},
+  {model:"gemini",cat:"business",title:"Product Comparison Guide",prompt:"Create a detailed comparison guide for [PRODUCT CATEGORY: e.g. smartphones, SaaS tools, cameras]. Compare [3-5 PRODUCTS] across: key features, pricing, pros/cons, best use cases, and target audience. End with a recommendation matrix for different user types.",tags:["Comparison","Buying Guide"]},
+  {model:"gemini",cat:"creative",title:"Recipe Collection",prompt:"Create a [WEEKLY/SEASONAL] meal plan with recipes for [DIETARY PREFERENCE: e.g. vegetarian, Mediterranean]. Include: breakfast/lunch/dinner for [NUMBER] days, each recipe with ingredients list, step-by-step instructions, prep time, nutritional highlights, and storage tips. Shopping list organized by grocery section.",tags:["Recipe","Meal Plan"]},
+  {model:"gemini",cat:"creative",title:"Character Backstory",prompt:"Develop a rich backstory for [CHARACTER TYPE/NAME] for [MEDIUM: novel, game, D&D campaign, screenplay]. Include: childhood events that shaped them, key relationships, defining achievements and failures, internal conflicts, speech patterns and mannerisms, visual description, and character arc across the story.",tags:["Character","Creative Writing"]},
+  {model:"gemini",cat:"creative",title:"World Building Guide",prompt:"Build a detailed fictional world for [PROJECT: novel, game, TTRPG]. Cover: geography and climate, political systems, major cultures with customs, economic structure, technology/magic level, key historical events and their impact, religions or belief systems, and language considerations.",tags:["World Building","Fiction"]},
+  {model:"gemini",cat:"education",title:"Interview Preparation",prompt:"Prepare comprehensive interview coaching for [ROLE/INDUSTRY] positions. Include: most common interview questions with sample answers, behavioral question framework (STAR method), [ROLE]-specific technical questions, questions to ask the interviewer, body language tips, and post-interview follow-up strategy.",tags:["Interview","Career"]},
+  {model:"gemini",cat:"analysis",title:"Trend Analysis Report",prompt:"Analyze the key trends shaping [INDUSTRY/MARKET] in [YEAR/SEASON]. Identify: top 5 emerging trends with data, trend drivers and barriers, consumer behavior shifts, competitive implications, and 3 strategic recommendations for businesses in this space.",tags:["Trend","Market"]},
+  // Additional Claude prompts
+  {model:"claude",cat:"creative",title:"Screenplay Scene",prompt:"<task>
+Write a compelling [GENRE] film scene for [SCENE DESCRIPTION].
+</task>
+
+<parameters>
+- Duration: 2-3 minutes screen time
+- Characters: [CHARACTER NAMES and brief descriptions]
+- Setting: [LOCATION and time]
+- Tone: [MOOD]
+</parameters>
+
+<format>
+Standard screenplay format: scene heading, action lines, character names centered, dialogue, parentheticals where needed.
+Make every line earn its place. Subtext > exposition.
+</format>",tags:["Screenplay","Film"]},
+  {model:"claude",cat:"business",title:"Policy Document",prompt:"<task>
+Draft an internal policy document for [POLICY TOPIC] at [ORGANIZATION TYPE].
+</task>
+
+<deliverable>
+1. Policy title and purpose statement
+2. Scope and applicability
+3. Definitions
+4. Policy statements (numbered)
+5. Procedures and responsibilities
+6. Compliance and enforcement
+7. Review and revision schedule
+8. Related policies and documents
+</deliverable>
+
+Use clear, unambiguous language. No jargon without definition.",tags:["Policy","Governance"]},
+  {model:"claude",cat:"education",title:"UX Research Report",prompt:"<task>
+Analyze the following user research findings and produce an actionable report: [DESCRIBE RESEARCH DATA/FINDINGS].
+</task>
+
+<output_format>
+1. Research summary (methods, sample size, duration)
+2. Key insights organized by theme
+3. Verbatim quotes that illustrate themes
+4. Usability issues identified (severity rated)
+5. Design recommendations (prioritized by impact)
+6. Open questions for further research
+</output_format>
+
+Be direct. Recommend decisively.",tags:["UX","Research"]},
+  // Additional ChatGPT prompts
+  {model:"chatgpt",cat:"analysis",title:"Data Visualization Brief",prompt:"Create a detailed brief for a data visualization of [TOPIC/DATA SET]. Specify: chart types recommended (with rationale), what relationships to highlight, key data points to call out, color scheme and styling, narrative flow of the visualization, and any interactive elements if applicable.",tags:["Data Viz","Analysis"]},
+  {model:"chatgpt",cat:"creative",title:"Game Narrative Design",prompt:"Design a narrative framework for a [GENRE] game called [GAME NAME]. Include: core story premise, protagonist and antagonist arcs, key story beats across 3 acts, branching narrative points, world lore summary, and tone/style guidelines for writing team.",tags:["Game Design","Narrative"]},
+  {model:"chatgpt",cat:"creative",title:"Brand Voice Guidelines",prompt:"Create comprehensive brand voice guidelines for [BRAND]. Cover: brand personality traits (3-5 adjectives), tone variations by context (formal/casual/emergency), do's and don'ts with examples, vocabulary guide (words to use vs avoid), sample copy across 5 touchpoints.",tags:["Branding","Voice"]},
+
+];
+
+// Filter state
+let activeFilter = 'all';
+
+// Render
+function render(prompts) {
+  const grid = document.getElementById('promptGrid');
+  grid.innerHTML = prompts.map(p => `
+    <div class="card" onclick="copyPrompt(${JSON.stringify(p.prompt).replace(/"/g,'&quot;')})">
+      <span class="card-model ${p.model}">${p.model.toUpperCase()}</span>
+      <div class="card-cat">${p.cat.charAt(0).toUpperCase()+p.cat.slice(1)}</div>
+      <div class="card-title">${p.title}</div>
+      <div class="card-prompt">${p.prompt}</div>
+      <div class="card-footer">
+        <div class="card-tags">${p.tags.map(t=>`<span class="tag-chip">${t}</span>`).join('')}</div>
+        <button class="btn btn-ghost btn-sm" style="font-size:.72rem;padding:4px 10px" onclick="event.stopPropagation();copyPrompt(${JSON.stringify(p.prompt).replace(/"/g,'&quot;')})">Copy</button>
+      </div>
+    </div>
+  `).join('');
+  document.getElementById('count').textContent = `Showing ${prompts.length} prompts`;
+}
+
+// Filter
+function applyFilter() {
+  const filtered = activeFilter === 'all'
+    ? PROMPTS
+    : PROMPTS.filter(p => p.model === activeFilter || p.cat === activeFilter || p.tags.some(t => t.toLowerCase() === activeFilter));
+  render(filtered);
+}
+
+// Event listeners
+document.getElementById('filters').addEventListener('click', e => {
+  const f = e.target.closest('.filter');
+  if (!f) return;
+  document.querySelectorAll('.filter').forEach(x => x.classList.remove('on'));
+  f.classList.add('on');
+  activeFilter = f.dataset.filter;
+  applyFilter();
+});
+
+// Copy
+function copyPrompt(text) {
+  navigator.clipboard.writeText(text).then(() => {
+    const t = document.getElementById('toast');
+    t.style.transform = 'translateY(0)';
+    t.style.opacity = '1';
+    setTimeout(() => { t.style.transform = 'translateY(80px)'; t.style.opacity = '0'; }, 2000);
+  });
+}
+
+// Init
+render(PROMPTS);
+</script>
+</body>
+</html>

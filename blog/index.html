@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog - AI Prompt Engineering Tips & Guides | PromptCraft</title>
+  <meta name="description" content="Expert guides on AI prompt engineering, ChatGPT tips, Midjourney mastery, and Claude best practices. Learn to get better results from AI tools.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://promptcraft.ai/blog">
+  <meta name="robots" content="index, follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0a0a0f;--card:#12121a;--hover:#1a1a25;--border:#2a2a3a;--text:#f0f0f5;--muted:#8a8a9a;--accent:#6366f1}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+    .glow-bg{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 20% 80%,rgba(99,102,241,.07) 0,transparent 55%)}
+    .wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:0 20px}
+    header{border-bottom:1px solid var(--border);padding:18px 0}
+    nav{display:flex;justify-content:space-between;align-items:center}
+    .logo{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;font-weight:700;text-decoration:none;color:var(--text);display:flex;align-items:center;gap:10px}
+    .logo-box{width:34px;height:34px;background:linear-gradient(135deg,#6366f1,#a855f7);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+    .nav-r{display:flex;gap:12px}
+    .btn{padding:9px 22px;border-radius:8px;font-size:.88rem;font-weight:500;border:none;text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:all .25s}
+    .btn-ghost{background:var(--card);color:var(--text);border:1px solid var(--border)}
+    .btn-ghost:hover{border-color:var(--accent)}
+    .btn-primary{background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;box-shadow:0 4px 18px rgba(99,102,241,.25)}
+    .hero{text-align:center;padding:60px 0 30px}
+    h1{font-family:'Space Grotesk',sans-serif;font-size:2.5rem;font-weight:700;margin-bottom:14px;background:linear-gradient(135deg,#fff,#a5a5ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .sub{color:var(--muted);font-size:1rem;max-width:500px;margin:0 auto}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;padding:30px 0 80px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--text);display:block;transition:all .3s}
+    .card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 10px 30px rgba(99,102,241,.12)}
+    .card-img{height:140px;background:linear-gradient(135deg,#1a1a2e,#2a1a3a);display:flex;align-items:center;justify-content:center;font-size:2.5rem}
+    .card-body{padding:20px}
+    .card-cat{font-size:.72rem;color:var(--accent);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+    .card-title{font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:600;margin-bottom:6px;line-height:1.4}
+    .card-excerpt{color:var(--muted);font-size:.82rem;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .card-meta{color:var(--muted);font-size:.75rem;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+    footer{border-top:1px solid var(--border);padding:30px 0;text-align:center;color:var(--muted);font-size:.8rem}
+    footer a{color:var(--muted);text-decoration:none}
+    @media(max-width:600px){h1{font-size:1.8rem}.grid{grid-template-columns:1fr}}
+  </style>
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://promptcraft.ai/blog">
+  <meta property="og:title" content="Blog - AI Prompt Engineering Tips | PromptCraft">
+  <meta property="og:description" content="Expert guides on AI prompt engineering. Learn to get better results from ChatGPT, Claude, Midjourney.">
+  <meta property="og:image" content="https://promptcraft.ai/og-image.svg">
+
+</head>
+<body>
+<div class="glow-bg"></div>
+<header><div class="wrap"><nav>
+  <a href="/" class="logo"><div class="logo-box">⚡</div>PromptCraft</a>
+  <div class="nav-r">
+    <a href="/prompt-library.html" class="btn btn-ghost">Library</a>
+    <a href="/" class="btn btn-primary">Generator</a>
+  </div>
+</nav></div></header>
+
+<section class="hero"><div class="wrap">
+  <h1>PromptCraft Blog</h1>
+  <p class="sub">Expert guides on prompt engineering. Learn to get dramatically better results from AI.</p>
+</div></section>
+
+<div class="wrap"><div class="grid">
+  <a href="/blog/best-chatgpt-prompts" class="card">
+    <div class="card-img">💡</div>
+    <div class="card-body">
+      <div class="card-cat">ChatGPT</div>
+      <div class="card-title">50 Best ChatGPT Prompts for Productivity</div>
+      <div class="card-excerpt">Battle-tested prompts that save hours every week. Writing, coding, marketing, analysis — copy and use instantly.</div>
+      <div class="card-meta">8 min read · Apr 25, 2025</div>
+    </div>
+  </a>
+  <a href="/blog/midjourney-prompt-guide" class="card">
+    <div class="card-img">🎨</div>
+    <div class="card-body">
+      <div class="card-cat">Midjourney</div>
+      <div class="card-title">Complete Midjourney v6 Prompt Guide</div>
+      <div class="card-excerpt">Master every parameter, style keyword, and composition technique to create stunning AI art consistently.</div>
+      <div class="card-meta">12 min read · Apr 25, 2025</div>
+    </div>
+  </a>
+  <a href="/blog/claude-vs-chatgpt" class="card">
+    <div class="card-img">🤖</div>
+    <div class="card-body">
+      <div class="card-cat">Comparison</div>
+      <div class="card-title">Claude vs ChatGPT: Which AI for What?</div>
+      <div class="card-excerpt">Practical breakdown of when to use each model. Real use cases and prompt differences.</div>
+      <div class="card-meta">7 min read · Apr 25, 2025</div>
+    </div>
+  </a>
+  <a href="#" class="card">
+    <div class="card-img">⚙️</div>
+    <div class="card-body">
+      <div class="card-cat">Guide</div>
+      <div class="card-title">12 Prompt Engineering Tips That Work</div>
+      <div class="card-excerpt">Skip the fluff. Techniques backed by real testing that immediately improve your AI output quality.</div>
+      <div class="card-meta">10 min · Coming soon</div>
+    </div>
+  </a>
+</div></div>
+
+<footer><div class="wrap">
+  <p><a href="/">PromptCraft</a> · <a href="/prompt-library.html">Library</a> · <a href="/#pricing">Pricing</a></p>
+  <p><a href="/privacy.html">Privacy</a> · © 2025 PromptCraft · Free AI Prompt Generator</p>
+</div></footer>
+</body></html>
